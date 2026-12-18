@@ -54,3 +54,5 @@ function Recipes.createRecipes(input)
     return output
 
 end
+
+return Recipes

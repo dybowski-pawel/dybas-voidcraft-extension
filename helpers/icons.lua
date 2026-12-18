@@ -22,6 +22,7 @@ function Icons.createIcons(source_tech)
         floating = true
     })
 
+    return icons
 end
 
 return Icons

@@ -1,6 +1,6 @@
 assert(mods["maraxsis"], "maraxsis mod is not loaded")
 return {
-    tech_name = "Maraxsis Void Synthesis",
+    localised_tech_name = "Maraxsis Void Synthesis",
     planet = "maraxsis",
     planet_tech_name = "maraxsis",
     sciences_required = {"chemical-science-pack"}, -- research node that unlocks/precedes it

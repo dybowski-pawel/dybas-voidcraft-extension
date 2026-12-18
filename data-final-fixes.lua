@@ -27,19 +27,25 @@ for _, mod_path in ipairs(Modules) do
             tier_categories = Variables.TIER_CATEGORIES
         })
 
-        table.insert(to_extend, recipes_result.to_extend)
+        for _, proto in ipairs(recipes_result.to_extend) do
+            table.insert(to_extend, proto)
+        end
 
         local icons_result = Icons.createIcons(source_tech)
 
         local technologies_result = Technologies.createTechnologies({
-            icons_result = icons_result,
+            icons = icons_result,
             sciences_required = list.sciences_required,
             planet = list.planet,
             tier_groups = recipes_result.tier_groups,
             void_science_packs = Variables.VOID_SCIENCE_PACKS,
-            tech_name = tech_name
+            tech_name = tech_name,
+            localised_tech_name = list.localised_tech_name
         })
-        table.insert(to_extend, technologies_result.to_extend)
+
+        for _, proto in ipairs(technologies_result.to_extend) do
+            table.insert(to_extend, proto)
+        end
 
     end
 end

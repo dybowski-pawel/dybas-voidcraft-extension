@@ -21,7 +21,7 @@ function Technologies.createTechnologies(input)
         table.insert(output.to_extend, {
             type = "technology",
             name = input.tech_name .. "-tier-" .. tier,
-            localised_name = {"technology-name.dybas-voidcraft-tech-label", input.tech_name, tostring(tier)},
+            localised_name = {"technology-name.dybas-voidcraft-tech-label", input.localised_tech_name, tostring(tier)},
             icons = table.deepcopy(input.icons),
             effects = group.effects,
             prerequisites = prerequisites,

@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+  Changes:
+    - Fixed recipe returns.
+    - Fixed the empty Moshine file that caused crashes.
+    - Corrected the Maraxsis filename.
+    - Merged to_extend tables instead of nesting them.
+    - Added missing return icons.
+    - Corrected icons_result=icons_result to icons=icons_result.
+    - Fixed the localized technology name passed.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 2026-12-18
   Changes:
