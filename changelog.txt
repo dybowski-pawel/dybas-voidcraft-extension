@@ -1,0 +1,7 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-12-18
+  Changes:
+    - Initial version.
+    - No recipes added, just a base framework for the future.
+    - There are two files for maraxsis and moshine, but they are dummy files not intended to work for now.

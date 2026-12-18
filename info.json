@@ -1,0 +1,14 @@
+{
+    "name": "dybas-voidcraft-extension",
+    "version": "0.1.0",
+    "title": "Voidcraft Extension for modded planets",
+    "author": "Dybas",
+    "factorio_version": "2.1",
+    "description": "Add voidcraft recipes for different modded planets.",
+    "dependencies": [
+        "base >= 2.1.0",
+        "Voidcraft >= 2.11.1",
+        "? space-age",
+        "? quality"
+    ]
+}
