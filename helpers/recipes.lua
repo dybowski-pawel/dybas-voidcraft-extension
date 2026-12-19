@@ -16,7 +16,10 @@ function Recipes.createRecipes(input)
             recipe_name = recipe_name
         })
 
-        local recipe_results = Recipes.createRecipeOutput(recipe)
+        local recipe_results = Recipes.createRecipeOutput({
+            recipe = recipe,
+            probabilities = input.probabilities
+        })
 
         table.insert(output.to_extend, {
             type = "recipe",
@@ -36,9 +39,9 @@ function Recipes.createRecipes(input)
 
 end
 
-function Recipes.createRecipeOutput(recipe)
+function Recipes.createRecipeOutput(input)
     local recipe_results = {}
-    for idx, recipe_output in ipairs(recipe.outputs) do
+    for idx, recipe_output in ipairs(input.recipe.outputs) do
         table.insert(recipe_results, {
             type = recipe_output.is_fluid == true and "fluid" or "item",
             name = recipe_output.id,

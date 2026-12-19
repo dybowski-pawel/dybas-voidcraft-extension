@@ -18,8 +18,10 @@ function Technologies.createTechnologies(input)
             if tier == 1 then
                 table.insert(prerequisites, "s6x-void-science-pack")
             elseif tier == 2 then
+                table.insert(prerequisites, "s6x-esoteric-science-pack")
                 table.insert(prerequisites, "s6x-voidworks-advanced")
             elseif tier == 3 then
+                table.insert(prerequisites, "s6x-celestial-science-pack")
                 table.insert(prerequisites, "s6x-voidworks-top")
             end
 
@@ -30,8 +32,8 @@ function Technologies.createTechnologies(input)
 
             table.insert(output.to_extend, {
                 type = "technology",
-                name = input.tech_name .. "-tier-" .. tier,
-                localised_name = {"technology-name.dybas-voidcraft-tech-label", input.localised_tech_name,
+                name = input.tech_name .. "-group-" .. idx .. "-tier-" .. tier,
+                localised_name = {"technology-name.dybas-voidcraft-tech-label", input.localised_tech_name[idx],
                                   tostring(tier)},
                 icons = table.deepcopy(input.icons),
                 effects = group.effects,

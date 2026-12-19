@@ -37,7 +37,7 @@ for _, mod_path in ipairs(Modules) do
             icons = icons_result,
             sciences_required = list.sciences_required,
             planet = list.planet,
-            tier_groups = recipes_result.tier_groups,
+            recipe_groups = recipes_result.recipe_groups,
             void_science_packs = Variables.VOID_SCIENCE_PACKS,
             tech_name = tech_name,
             localised_tech_name = list.localised_tech_name
