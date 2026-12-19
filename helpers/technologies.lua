@@ -6,31 +6,43 @@ function Technologies.createTechnologies(input)
         to_extend = {}
     }
 
-    local prerequisites = {}
-    for _, science_required in ipairs(input.sciences_required) do
-        table.insert(prerequisites, science_required)
-    end
+    for idx, sciences_required in ipairs(input.sciences_required) do
 
-    for tier, group in pairs(input.tier_groups) do
+        for tier, group in pairs(input.recipe_groups[idx]) do
 
-        local ingredients = {}
-        for t = 1, tier do
-            table.insert(ingredients, {input.void_science_packs[t], 1})
+            local prerequisites = {}
+            for _, science_required in ipairs(sciences_required) do
+                table.insert(prerequisites, science_required)
+            end
+
+            if tier == 1 then
+                table.insert(prerequisites, "s6x-void-science-pack")
+            elseif tier == 2 then
+                table.insert(prerequisites, "s6x-voidworks-advanced")
+            elseif tier == 3 then
+                table.insert(prerequisites, "s6x-voidworks-top")
+            end
+
+            local ingredients = {}
+            for t = 1, tier do
+                table.insert(ingredients, {input.void_science_packs[t], 1})
+            end
+
+            table.insert(output.to_extend, {
+                type = "technology",
+                name = input.tech_name .. "-tier-" .. tier,
+                localised_name = {"technology-name.dybas-voidcraft-tech-label", input.localised_tech_name,
+                                  tostring(tier)},
+                icons = table.deepcopy(input.icons),
+                effects = group.effects,
+                prerequisites = table.deepcopy(prerequisites),
+                unit = {
+                    count = 300 * tier,
+                    ingredients = ingredients,
+                    time = 30 * tier
+                }
+            })
         end
-
-        table.insert(output.to_extend, {
-            type = "technology",
-            name = input.tech_name .. "-tier-" .. tier,
-            localised_name = {"technology-name.dybas-voidcraft-tech-label", input.localised_tech_name, tostring(tier)},
-            icons = table.deepcopy(input.icons),
-            effects = group.effects,
-            prerequisites = prerequisites,
-            unit = {
-                count = 100 * tier,
-                ingredients = ingredients,
-                time = 30
-            }
-        })
     end
 
     return output

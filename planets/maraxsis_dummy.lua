@@ -3,10 +3,10 @@ return {
     localised_tech_name = "Maraxsis Void Synthesis",
     planet = "maraxsis",
     planet_tech_name = "maraxsis",
-    sciences_required = {"chemical-science-pack"}, -- research node that unlocks/precedes it
+    sciences_required = {{"chemical-science-pack"}},
     recipes = {{
-        recipe_name = "Item a Void Synthesis", -- player-facing display name (localised_name)
-        id = "item-a", -- unique internal id (optional; can derive from name)
+        recipe_name = "Item a Void Synthesis",
+        id = "item-a",
         outputs = {{
             id = "item-a",
             amount = 1,
@@ -25,6 +25,7 @@ return {
             is_fluid = true
         }},
         time = 10,
-        tier = 2 -- 1, 2, or 3
+        tier = 2,
+        science_group = 1
     }}
 }

@@ -16,6 +16,10 @@ This mod is intended to be used alongside Voidcraft and the related mods or plan
 
 You can check which mods are supported by looking at the list of optional dependencies
 
+## Disclaimer
+
+This mod can trivialize the challenges of other mods and planets as soon as you unlock their Voidcrafting recipes.
+
 ## Adding Support for More Mods
 
 There are several ways to request or add support for more mods:

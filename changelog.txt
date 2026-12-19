@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.2
+  Changes:
+    - Added functionality to have multiple groups of research prerequisites.
+    - Added voidcraft tiered research as a prerequisite.
+    - Deepcopied prerequisites. This is necessary because the prerequisites table is reused for each tier, and without deepcopying, the prerequisites would accumulate across tiers and groups.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.1
   Changes:
     - Fixed recipe returns.
