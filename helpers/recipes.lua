@@ -23,7 +23,7 @@ function Recipes.CreateRecipes(input)
             type = "recipe",
             name = recipe_name,
             localised_name = {"recipe-name.dybas-voidcraft-recipe-label", recipe.recipe_name},
-            categories = input.tier_categories[recipe.tier],
+            categories = {input.tier_categories[recipe.tier]},
             subgroup = "dybas-planet-" .. input.planet .. "-tier-" .. recipe.tier,
             enabled = false,
             ingredients = {},
