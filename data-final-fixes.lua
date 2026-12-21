@@ -36,7 +36,6 @@ for _, mod_path in ipairs(Modules) do
         local technologies_result = Technologies.createTechnologies({
             icons = icons_result,
             sciences_required = list.sciences_required,
-            planet = list.planet,
             recipe_groups = recipes_result.recipe_groups,
             void_science_packs = Variables.VOID_SCIENCE_PACKS,
             tech_name = tech_name,

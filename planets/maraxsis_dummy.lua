@@ -2,7 +2,7 @@ assert(mods["maraxsis"], "maraxsis mod is not loaded")
 return {
     planet = "maraxsis",
     planet_tech_name = "maraxsis",
-    localised_tech_name = {{"Maraxsis Void Synthesis"}},
+    localised_tech_name = {"Maraxsis Void Synthesis"},
     sciences_required = {{"chemical-science-pack"}},
     recipes = {{
         recipe_name = "Item a Void Synthesis",

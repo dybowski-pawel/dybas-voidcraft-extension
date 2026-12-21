@@ -37,7 +37,7 @@ function Technologies.createTechnologies(input)
                                   tostring(tier)},
                 icons = table.deepcopy(input.icons),
                 effects = group.effects,
-                prerequisites = table.deepcopy(prerequisites),
+                prerequisites = prerequisites,
                 unit = {
                     count = 300 * tier,
                     ingredients = ingredients,
