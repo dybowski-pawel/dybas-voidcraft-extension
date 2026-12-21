@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+repo_name="$(basename "$repo_root")"
+version="$(sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$repo_root/info.json" | head -n 1)"
+archive_name="${repo_name}_${version}.zip"
+
+# Store the archive beside the repository so it is not included in itself.
+parent_dir="$(dirname "$repo_root")"
+archive_path="$parent_dir/$archive_name"
+rm -f "$archive_path"
+
+if command -v zip >/dev/null 2>&1; then
+	(
+		cd "$parent_dir"
+		zip -r "$archive_name" "$repo_name" -x "$repo_name/.git/*" "$repo_name/.git"
+	)
+elif command -v powershell.exe >/dev/null 2>&1; then
+	stage_dir="$(mktemp -d)"
+	trap 'rm -rf "$stage_dir"' EXIT
+	cp -R "$repo_root" "$stage_dir/$repo_name"
+	rm -rf "$stage_dir/$repo_name/.git"
+
+	src_win="$(cygpath -w "$stage_dir/$repo_name")"
+	dst_win="$(cygpath -w "$archive_path")"
+	powershell.exe -NoProfile -Command "Compress-Archive -Path '$src_win' -DestinationPath '$dst_win' -Force"
+else
+	echo "Error: neither zip nor powershell.exe is available." >&2
+	exit 1
+fi
+
+printf 'Created archive: %s\n' "$archive_path"

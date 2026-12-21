@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.11
+Date: 2026-12-21
+  Features:
+    - Added a post-commit hook that zips the repository, for easy of copy to factorio mods directory.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.10
 Date: 2026-12-21
   Bugfixes:
