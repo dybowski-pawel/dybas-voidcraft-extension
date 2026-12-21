@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.10
+Date: 2026-12-21
+  Bugfixes:
+    - Fixed categories instead of category.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.9
 Date: 2026-12-21
   Bugfixes:
@@ -15,7 +20,7 @@ Version: 0.1.7
 Date: 2026-12-21
   Bugfixes:
     - Fixed mixup of fluid and item icons.
-    - Fixed icon_size insread of icon - size.
+    - Fixed icon_size instead of icon - size.
     - Again fixed create_auto_groups.
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.6
