@@ -1,7 +1,6 @@
 local Icons = {}
 
 function Icons.createIcons(source_tech)
-
     local icons = {}
     if source_tech.icons then
         for _, layer in ipairs(source_tech.icons) do
@@ -21,7 +20,6 @@ function Icons.createIcons(source_tech)
         shift = {72, -72},
         floating = true
     })
-
     return icons
 end
 

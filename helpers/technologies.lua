@@ -1,7 +1,6 @@
 local Technologies = {}
 
 function Technologies.createTechnologies(input)
-
     local output = {
         to_extend = {}
     }
@@ -46,9 +45,7 @@ function Technologies.createTechnologies(input)
             })
         end
     end
-
     return output
-
 end
 
 return Technologies

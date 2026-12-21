@@ -1,4 +1,8 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.5
+  Features:
+    - Added flux, coherence and quality variants to recipes
+---------------------------------------------------------------------------------------------------
 Version: 0.1.4
   Bugfixes:
     - Removed the unused planet input when creating technologies.

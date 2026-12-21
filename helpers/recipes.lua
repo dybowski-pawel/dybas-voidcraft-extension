@@ -1,14 +1,12 @@
 local Recipes = {}
 
 function Recipes.createRecipes(input)
-
     local output = {
         recipe_groups = {},
         to_extend = {}
     }
 
     for i, recipe in ipairs(input.recipes) do
-
         local recipe_name = "dybas-voidcraft-recipe-" .. input.planet .. "-" .. recipe.id
 
         Recipes.updateRecipeGroups(output.recipe_groups, {
@@ -26,17 +24,29 @@ function Recipes.createRecipes(input)
             name = recipe_name,
             localised_name = {"recipe-name.dybas-voidcraft-recipe-label", recipe.recipe_name},
             category = input.tier_categories[recipe.tier],
+            subgroup = "dybas-planet-" .. input.planet .. "-tier-" .. recipe.tier,
             enabled = false,
             ingredients = {},
             energy_required = recipe.time,
             results = recipe_results,
-            main_product = recipe.outputs[1].id
+            main_product = recipe.outputs[1].id,
+            is_vc = true,
+            is_vc_base = true,
+            vc_fluxize = true,
+            vc_coherize = true,
+            vc_qual = true,
+            allow_decomposition = false,
+            auto_recycle = false,
+            allow_productivity = true,
+            allow_quality = not recipe.outputs[1].is_fluid,
+            always_show_made_in = true,
+            hide_from_player_crafting = true,
+            hide_from_signal_gui = VOIDCRAFT.hide_from_signal_gui,
+            maximum_productivity = 1000
         })
 
     end
-
     return output
-
 end
 
 function Recipes.createRecipeOutput(input)
@@ -54,11 +64,9 @@ function Recipes.createRecipeOutput(input)
     end
 
     return recipe_results
-
 end
 
 function Recipes.updateRecipeGroups(recipe_groups, input)
-
     local group_research = recipe_groups[input.recipe.science_group]
     if not group_research then
         group_research = {}
@@ -79,7 +87,30 @@ function Recipes.updateRecipeGroups(recipe_groups, input)
     })
 
     return group_research
+end
 
+function Recipes.ProcessCreatedRecipes(to_extend, recipes_result, quality_recipes_result)
+    for _, proto in ipairs(recipes_result.to_extend) do
+        table.insert(to_extend, proto)
+
+        if proto.vc_fluxize then
+            local flx = VOIDCRAFT.fluxize(proto)
+            if flx then
+                table.insert(to_extend, flx)
+            end
+        end
+
+        if proto.vc_coherize then
+            local coh = VOIDCRAFT.coherize(proto)
+            if coh then
+                table.insert(to_extend, coh)
+            end
+        end
+    end
+
+    for _, proto in ipairs(quality_recipes_result.to_extend) do
+        table.insert(to_extend, proto)
+    end
 end
 
 return Recipes

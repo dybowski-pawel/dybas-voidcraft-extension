@@ -3,6 +3,7 @@ local Variables = require("helpers.variables")
 local Recipes = require("helpers.recipes")
 local Technologies = require("helpers.technologies")
 local Icons = require("helpers.icons")
+local Quality = require("helpers.quality")
 
 local to_extend = {}
 
@@ -27,9 +28,13 @@ for _, mod_path in ipairs(Modules) do
             tier_categories = Variables.TIER_CATEGORIES
         })
 
-        for _, proto in ipairs(recipes_result.to_extend) do
-            table.insert(to_extend, proto)
-        end
+        local quality_recipes_result = Quality.createQualityRecipes({
+            recipes = recipes_result.to_extend
+        })
+
+        VOIDCRAFT.create_auto_groups({{"dybas-planet-" .. list.planet, "vpz-" .. list.planet}})
+
+        Recipes.ProcessCreatedRecipes(to_extend, recipes_result, quality_recipes_result)
 
         local icons_result = Icons.createIcons(source_tech)
 
@@ -45,10 +50,11 @@ for _, mod_path in ipairs(Modules) do
         for _, proto in ipairs(technologies_result.to_extend) do
             table.insert(to_extend, proto)
         end
-
     end
 end
 
 if #to_extend > 0 then
     data:extend(to_extend)
 end
+
+VOIDCRAFT.setup_factoriopedia_settings()
