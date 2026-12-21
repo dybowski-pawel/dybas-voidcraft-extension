@@ -43,7 +43,10 @@ function Recipes.CreateRecipes(input)
             hide_from_player_crafting = true,
             hide_from_signal_gui = VOIDCRAFT.hide_from_signal_gui,
             maximum_productivity = 1000,
-            icons = Recipes.CreateRecipeIcon(recipe.outputs[1])
+            icons = Recipes.CreateRecipeIcon(recipe.outputs[1]),
+            vc_correct_categories = {input.tier_categories[recipe.tier]},
+            castra_prime_ignore = true,
+            auto_enrich = false
         })
 
     end
@@ -60,7 +63,9 @@ function Recipes.CreateRecipeOutput(input)
             shared_probability = {
                 min = input.probabilities[idx].min,
                 max = input.probabilities[idx].max
-            }
+            },
+            show_details_in_recipe_tooltip = false,
+            always_fresh = true
         })
     end
 
@@ -73,16 +78,17 @@ function Recipes.AssignFluidboxIndexes(recipe_results)
     local fluids = {}
     for _, result in ipairs(recipe_results) do
         if result.type == "fluid" then
-            table.insert(fluids.result)
+            table.insert(fluids, result)
+        end
+    end
+
+    if #fluids == 1 then
+        fluids[1].fluidbox_index = 1
+    elseif #fluids >= 2 then
+        for index, result in ipairs(fluids) do
+            result.fluidbox_index = index + 1
         end
 
-        if #fluids == 1 then
-            fluids[1].fluidbox_index = 1
-        elseif #fluids >= 2 then
-            for index, result in ipairs(fluids) do
-                result.fluidbox_index = index + 1
-            end
-        end
     end
 end
 

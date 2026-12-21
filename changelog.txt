@@ -1,7 +1,22 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.14
+Date: 2026-12-21
+  Features:
+    - Added two fields for recipe outputs:
+      - show_details_in_recipe_tooltip 
+      - always_fresh
+    - Added three fields for recipe extensions:
+      - vc_correct_categories
+      - castra_prime_ignore
+      - auto_enrich
+    - Added new field to researches:
+      - order
+  Bugfixes:
+    - Fixed Recipes.AssignFluidboxIndexes.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.13
 Date: 2026-12-21
-  Changes:
+  Features:
     - Fluids are now assigned one, two or three fluid boxes, instead of being random.
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.12
@@ -21,10 +36,10 @@ Date: 2026-12-21
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.9
 Date: 2026-12-21
-  Bugfixes:
-    - All this time I forgot to update info.json. I'll have to think about a script for that instead. Maybe a git hooks.
   Features:
     - Added git hook to update info.json in case there's a missmatch with changelog.
+  Bugfixes:
+    - All this time I forgot to update info.json. I'll have to think about a script for that instead. Maybe a git hooks.
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.8
 Date: 2026-12-21
