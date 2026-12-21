@@ -1,0 +1,31 @@
+#!/bin/sh
+set -eu
+
+info_version=$(git show :info.json | sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p')
+changelog_version=$(git show :changelog.txt | sed -n 's/^Version:[[:space:]]*//p' | sed -n '1p')
+
+if [ -z "$changelog_version" ]; then
+    echo "Could not read the latest version from staged changelog.txt." >&2
+    exit 1
+fi
+
+if [ "$info_version" != "$changelog_version" ]; then
+    if [ ! -f info.json ]; then
+        echo "Cannot update info.json: file not found in the working tree." >&2
+        exit 1
+    fi
+
+    tmp=$(mktemp)
+    trap 'rm -f "$tmp"' 0
+    sed -E "s|^([[:space:]]*\"version\"[[:space:]]*:[[:space:]]*\")[^\"]*(\".*)$|\1$changelog_version\2|" info.json > "$tmp"
+    updated_version=$(sed -n 's/^[[:space:]]*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$tmp")
+
+    if [ "$updated_version" != "$changelog_version" ]; then
+        echo "Could not update version in info.json." >&2
+        exit 1
+    fi
+
+    mv "$tmp" info.json
+    git add -- info.json
+    echo "Updated and staged info.json version to $changelog_version."
+fi

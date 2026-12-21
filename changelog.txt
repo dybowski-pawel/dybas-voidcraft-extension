@@ -1,15 +1,22 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.9
+Date: 2026-12-21
+  Bugfixes:
+    - All this time I forgot to update info.json. I'll have to think about a script for that instead. Maybe a git hooks.
+  Features:
+    - Added git hook to update info.json in case there's a missmatch with changelog.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.8
 Date: 2026-12-21
   Features:
-    - First actual test for three items in Maraxsis planet
+    - First actual test for three items in Maraxsis planet.
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.7
 Date: 2026-12-21
   Bugfixes:
-    - Fixed mixup of fluid and item icons
-    - Fixed icon_size insread of icon - size
-    - Again fixed create_auto_groups
+    - Fixed mixup of fluid and item icons.
+    - Fixed icon_size insread of icon - size.
+    - Again fixed create_auto_groups.
 ---------------------------------------------------------------------------------------------------
 Version: 0.1.6
 Date: 2026-12-21

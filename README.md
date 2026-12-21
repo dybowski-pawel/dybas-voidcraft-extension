@@ -24,6 +24,14 @@ This mod can trivialize the challenges of other mods and planets as soon as you 
 
 This repository follows [Semantic Versioning 2.0.0](https://semver.org/).
 
+To prevent commits with mismatched versions, enable the repository's pre-commit hook once after cloning:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The hook checks the first `Version:` entry in the staged `changelog.txt` (the newest entry) and, when needed, updates `info.json` to match it and stages the change. Any existing working-tree edits in `info.json` are also staged.
+
 ## Adding Support for More Mods
 
 There are several ways to request or add support for more mods:
