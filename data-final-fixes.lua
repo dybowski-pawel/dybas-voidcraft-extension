@@ -33,7 +33,7 @@ for _, mod_path in ipairs(Modules) do
         })
 
         for tier = 1, 3 do
-            VOIDCRAFT.create_auto_groups({{"dybas-planet-" .. list.planet .. "-tier-",
+            VOIDCRAFT.create_auto_groups({{"dybas-planet-" .. list.planet .. "-tier-" .. tier,
                                            "vpz-" .. list.planet .. "-" .. tier}})
         end
 

@@ -114,18 +114,16 @@ function Recipes.ProcessCreatedRecipes(to_extend, recipes_result, quality_recipe
     end
 end
 
-local ITEM_TYPES = {"fluid"} or
-                       {"item", "tool", "module", "capsule", "ammo", "gun", "armor", "repair-tool",
-                        "item-with-entity-data", "rail-planner", "space-platform-starter-pack"}
+local ITEM_TYPES = {"item", "tool", "module", "capsule", "ammo", "gun", "armor", "repair-tool", "item-with-entity-data",
+                    "rail-planner", "space-platform-starter-pack"}
 
 function Recipes.CreateRecipeIcon(output)
-    local proto = output.is_fluid and data.raw.fluid[output.id]
-    if not proto then
-        for _, item_type in ipairs(ITEM_TYPES) do
-            proto = data.raw[item_type] and data.raw[item_type][output.id]
-            if proto then
-                break
-            end
+    local proto
+    local tables = output.is_fluid and {"fluid"} or ITEM_TYPES
+    for _, item_type in ipairs(tables) do
+        proto = data.raw[item_type] and data.raw[item_type][output.id]
+        if proto then
+            break
         end
     end
     assert(proto, "no prototype found for recipe output: " .. tostring(output.id))
@@ -135,7 +133,7 @@ function Recipes.CreateRecipeIcon(output)
     if proto.icons then
         for _, layer in ipairs(proto.icons) do
             local copy = table.deepcopy(layer)
-            copy.icon_size = copy.icon_size or proto.icon - size or 64
+            copy.icon_size = copy.icon_size or proto.icon_size or 64
             table.insert(icons, copy)
         end
     else

@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.7
+Date: 2026-12-21
+  Bugfixes:
+    - Fixed mixup of fluid and item icons
+    - Fixed icon_size insread of icon - size
+    - Again fixed create_auto_groups
+---------------------------------------------------------------------------------------------------
 Version: 0.1.6
 Date: 2026-12-21
   Features:
