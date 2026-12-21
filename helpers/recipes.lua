@@ -64,7 +64,26 @@ function Recipes.CreateRecipeOutput(input)
         })
     end
 
+    Recipes.AssignFluidboxIndexes(recipe_results)
+
     return recipe_results
+end
+
+function Recipes.AssignFluidboxIndexes(recipe_results)
+    local fluids = {}
+    for _, result in ipairs(recipe_results) do
+        if result.type == "fluid" then
+            table.insert(fluids.result)
+        end
+
+        if #fluids == 1 then
+            fluids[1].fluidbox_index = 1
+        elseif #fluids >= 2 then
+            for index, result in ipairs(fluids) do
+                result.fluidbox_index = index + 1
+            end
+        end
+    end
 end
 
 function Recipes.UpdateRecipeGroups(recipe_groups, input)
