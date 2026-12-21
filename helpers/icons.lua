@@ -1,6 +1,6 @@
 local Icons = {}
 
-function Icons.createIcons(source_tech)
+function Icons.CreateIcons(source_tech)
     local icons = {}
     if source_tech.icons then
         for _, layer in ipairs(source_tech.icons) do

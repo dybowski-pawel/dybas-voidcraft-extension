@@ -1,6 +1,6 @@
 local Technologies = {}
 
-function Technologies.createTechnologies(input)
+function Technologies.CreateTechnologies(input)
     local output = {
         to_extend = {}
     }

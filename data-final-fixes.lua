@@ -21,24 +21,27 @@ for _, mod_path in ipairs(Modules) do
 
         local tech_name = "dybas-voidcraft-tech-" .. list.planet
 
-        local recipes_result = Recipes.createRecipes({
+        local recipes_result = Recipes.CreateRecipes({
             recipes = list.recipes,
             planet = list.planet,
             probabilities = Variables.PROBABILITIES,
             tier_categories = Variables.TIER_CATEGORIES
         })
 
-        local quality_recipes_result = Quality.createQualityRecipes({
+        local quality_recipes_result = Quality.CreateQualityRecipes({
             recipes = recipes_result.to_extend
         })
 
-        VOIDCRAFT.create_auto_groups({{"dybas-planet-" .. list.planet, "vpz-" .. list.planet}})
+        for tier = 1, 3 do
+            VOIDCRAFT.create_auto_groups({{"dybas-planet-" .. list.planet .. "-tier-",
+                                           "vpz-" .. list.planet .. "-" .. tier}})
+        end
 
         Recipes.ProcessCreatedRecipes(to_extend, recipes_result, quality_recipes_result)
 
-        local icons_result = Icons.createIcons(source_tech)
+        local icons_result = Icons.CreateIcons(source_tech)
 
-        local technologies_result = Technologies.createTechnologies({
+        local technologies_result = Technologies.CreateTechnologies({
             icons = icons_result,
             sciences_required = list.sciences_required,
             recipe_groups = recipes_result.recipe_groups,
@@ -57,4 +60,4 @@ if #to_extend > 0 then
     data:extend(to_extend)
 end
 
-VOIDCRAFT.setup_factoriopedia_settings()
+VOIDCRAFT.setup_quality_factoriopedia_settings()

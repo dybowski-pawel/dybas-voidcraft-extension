@@ -1,6 +1,6 @@
 local Quality = {}
 
-function Quality.createQualityRecipes(input)
+function Quality.CreateQualityRecipes(input)
     local output = {
         to_extend = {}
     }
