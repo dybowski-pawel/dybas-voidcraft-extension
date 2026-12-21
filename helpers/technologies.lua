@@ -42,7 +42,7 @@ function Technologies.CreateTechnologies(input)
                     ingredients = ingredients,
                     time = 30 * tier
                 },
-                order = "dybas-" .. input.planet .. "-" .. idx .. "-" .. tier
+                order = input.tech_name .. "-" .. idx .. "-" .. tier
             })
         end
     end
