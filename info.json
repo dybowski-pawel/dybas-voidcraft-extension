@@ -9,6 +9,7 @@
         "base >= 2.1.0",
         "Voidcraft >= 2.11.1",
         "? space-age",
-        "? quality"
+        "? quality",
+        "? maraxsis"
     ]
 }

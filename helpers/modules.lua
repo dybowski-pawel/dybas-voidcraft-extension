@@ -1,3 +1,3 @@
-local Modules = {"planets.maraxsis_dummy", "planets.moshine_dummy"}
+local Modules = {"planets.maraxsis_test", "planets.moshine_dummy"}
 
 return Modules
